@@ -1,10 +1,12 @@
 package golibqbe_test
 
 import (
-	q "golibqbe"
-	s "golibqbe/statics"
 	"strings"
 	"testing"
+
+	s "github.com/Orphoros/GoLibQBE/statics"
+
+	q "github.com/Orphoros/GoLibQBE"
 )
 
 func TestObjectControlFlowAndTemporaries(t *testing.T) {

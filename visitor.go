@@ -2,11 +2,12 @@ package golibqbe
 
 import (
 	"fmt"
-	"golibqbe/statics"
 	"math"
 	"reflect"
 	"strconv"
 	"strings"
+
+	"github.com/Orphoros/GoLibQBE/statics"
 )
 
 // VisQbeSsaGen serializes the object tree into QBE IL. It is stateless and

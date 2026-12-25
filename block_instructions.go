@@ -1,8 +1,9 @@
 package golibqbe
 
 import (
-	"golibqbe/statics"
 	"strings"
+
+	"github.com/Orphoros/GoLibQBE/statics"
 )
 
 // addResultInstr and addEffectInstr are the common implementation of the fluent

@@ -2,9 +2,10 @@ package golibqbe
 
 import (
 	"fmt"
-	"golibqbe/statics"
 	"reflect"
 	"strings"
+
+	"github.com/Orphoros/GoLibQBE/statics"
 )
 
 // TemporaryRef accepts an unprefixed name, Temp(...), a parameter, or an instruction with

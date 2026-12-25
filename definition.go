@@ -1,6 +1,6 @@
 package golibqbe
 
-import "golibqbe/statics"
+import "github.com/Orphoros/GoLibQBE/statics"
 
 // Linkage is shared by functions and data. A nil SectionFlags omits the flags.
 type Linkage struct {

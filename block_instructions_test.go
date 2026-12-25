@@ -1,11 +1,12 @@
 package golibqbe_test
 
 import (
-	q "golibqbe"
-	s "golibqbe/statics"
 	"os"
 	"regexp"
 	"testing"
+
+	q "github.com/Orphoros/GoLibQBE"
+	s "github.com/Orphoros/GoLibQBE/statics"
 )
 
 // TestFluentInstructionIndex checks every public mnemonic and all allowed

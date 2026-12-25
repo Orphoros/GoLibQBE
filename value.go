@@ -1,8 +1,9 @@
 package golibqbe
 
 import (
-	"golibqbe/statics"
 	"reflect"
+
+	"github.com/Orphoros/GoLibQBE/statics"
 )
 
 // ObjQbeValue represents an integer or floating constant, global symbol,

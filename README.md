@@ -27,8 +27,8 @@ package main
 
 import (
     "fmt"
-    q "golibqbe"
-    s "golibqbe/statics"
+    q "github.com/Orphoros/GoLibQBE"
+    s "github.com/Orphoros/GoLibQBE/statics"
 )
 
 func main() {

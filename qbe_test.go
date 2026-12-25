@@ -3,8 +3,6 @@ package golibqbe_test
 import (
 	"bytes"
 	"fmt"
-	q "golibqbe"
-	s "golibqbe/statics"
 	"math"
 	"os"
 	"os/exec"
@@ -12,6 +10,10 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+
+	s "github.com/Orphoros/GoLibQBE/statics"
+
+	q "github.com/Orphoros/GoLibQBE"
 )
 
 func equal(t *testing.T, got []byte, want string) {

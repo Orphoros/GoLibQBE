@@ -1,6 +1,6 @@
 package golibqbe
 
-import "golibqbe/statics"
+import "github.com/Orphoros/GoLibQBE/statics"
 
 // CallArg is an ABI-typed operand, an environment operand, or a variadic marker.
 type CallArg struct {
