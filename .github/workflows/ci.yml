@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, security and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GOLANGCI_LINT_VERSION: v2.16.0
+      GOSEC_VERSION: v2.31.0
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        id: setup-go
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.26.x'
+          cache-dependency-path: go.mod
+
+      - name: Install golangci-lint
+        id: install-lint
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-bin"
+          curl -fsSL https://golangci-lint.run/install.sh -o "$RUNNER_TEMP/install-golangci-lint.sh"
+          sh "$RUNNER_TEMP/install-golangci-lint.sh" -b "$RUNNER_TEMP/ci-bin" "$GOLANGCI_LINT_VERSION"
+          echo "$RUNNER_TEMP/ci-bin" >> "$GITHUB_PATH"
+
+      - name: Install gosec
+        id: install-gosec
+        if: ${{ !cancelled() && steps.setup-go.outcome == 'success' }}
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-bin"
+          GOBIN="$RUNNER_TEMP/ci-bin" go install "github.com/securego/gosec/v2/cmd/gosec@$GOSEC_VERSION"
+          echo "$RUNNER_TEMP/ci-bin" >> "$GITHUB_PATH"
+
+      - name: Run linter
+        if: ${{ !cancelled() && steps.install-lint.outcome == 'success' }}
+        run: make lint
+
+      - name: Run security checks
+        if: ${{ !cancelled() && steps.install-gosec.outcome == 'success' }}
+        run: make sec-check
+
+      - name: Run unit tests
+        if: ${{ !cancelled() && steps.setup-go.outcome == 'success' }}
+        run: make test

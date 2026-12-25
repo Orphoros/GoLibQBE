@@ -1,0 +1,43 @@
+# Build output (Go, QBE and C compiler)
+/build/
+/bin/
+/dist/
+/fibonacci
+/fibonacci.s
+/fibonacci.exe
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.dSYM/
+
+# Go tests, coverage and profiling
+*.test
+coverage.out
+coverage.html
+*.coverprofile
+*.prof
+*.pprof
+
+# Local Go workspace
+/go.work
+/go.work.sum
+
+# IDEs and editors
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files and backups
+*.tmp
+*.bak
+*.log

@@ -1,0 +1,71 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.*'
+      - '[0-9]+.*'
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    if: github.event.created && !github.event.deleted
+    uses: ./.github/workflows/ci.yml
+
+  create-release:
+    name: Create release
+    needs: quality
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    env:
+      TAG: ${{ github.ref_name }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.mod
+
+      - name: Generate Go documentation
+        run: make docs
+
+      - name: Package source code and documentation
+        shell: bash
+        run: |
+          mkdir -p dist
+
+          git archive --format=zip \
+            --prefix="libqbe-${TAG}/" \
+            --output="dist/libqbe-${TAG}.zip" HEAD
+
+          cp build/docs/API.md "dist/libqbe-${TAG}-docs.md"
+
+      - name: Build changelog and create release
+        uses: taiki-e/create-gh-release-action@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          draft: false
+          allow-missing-changelog: false
+          changelog: CHANGELOG.md
+          title: "Go LibQBE $tag"
+
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          gh release upload "$TAG" \
+            "dist/libqbe-${TAG}.zip" \
+            "dist/libqbe-${TAG}-docs.md" \
+            --clobber
