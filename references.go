@@ -239,16 +239,16 @@ func currentType(fallback statics.T_QBE_TYPE, source *ObjQbeType) statics.T_QBE_
 // are permitted in their respective positions, not as ordinary values.
 func requireABIType(source TypeRef, allowEnv, allowVoid bool) statics.T_QBE_TYPE {
 	t := resolveType(source)
-	if !isCallABIType(t) && !(allowEnv && t == statics.QBE_TYPE_ENV) && !(allowVoid && t == statics.QBE_TYPE_VOID) {
-		panic("golibqbe: invalid ABI type: " + string(t))
+	if isCallABIType(t) || (allowEnv && t == statics.QBE_TYPE_ENV) || (allowVoid && t == statics.QBE_TYPE_VOID) {
+		return t
 	}
-	return t
+	panic("golibqbe: invalid ABI type: " + string(t))
 }
 
 func requireMemberType(source TypeRef) statics.T_QBE_TYPE {
 	t := resolveType(source)
-	if !(len(t) == 1 && strings.Contains("wlsdbh", string(t))) && !(len(t) > 1 && strings.HasPrefix(string(t), ":")) {
-		panic("golibqbe: invalid aggregate member type: " + string(t))
+	if (len(t) == 1 && strings.Contains("wlsdbh", string(t))) || (len(t) > 1 && strings.HasPrefix(string(t), ":")) {
+		return t
 	}
-	return t
+	panic("golibqbe: invalid aggregate member type: " + string(t))
 }
