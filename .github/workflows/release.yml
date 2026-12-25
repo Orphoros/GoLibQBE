@@ -58,7 +58,7 @@ jobs:
           draft: false
           allow-missing-changelog: false
           changelog: CHANGELOG.md
-          title: "Go LibQBE $tag"
+          title: "GoLibQbe $tag"
 
       - name: Upload release assets
         env:

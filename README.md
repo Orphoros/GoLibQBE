@@ -1,4 +1,4 @@
-# golibqbe
+# GoLibQbe
 
 A dependency-free Go library for generating [QBE intermediate language (IL)](https://c9x.me/compile/doc/il.html) using fluent builders, object-based references and the visitor pattern.
 
